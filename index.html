@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASISE · Repaso Examen TES/TSEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=Inconsolata:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0f1a;
+  --card: #131929;
+  --card2: #1a2235;
+  --red: #e8233a;
+  --red-dim: rgba(232,35,58,0.18);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.15);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.15);
+  --yellow: #f59e0b;
+  --yellow-dim: rgba(245,158,11,0.15);
+  --text: #e8eaf0;
+  --muted: #7a8499;
+  --border: rgba(232,35,58,0.22);
+  --border2: rgba(255,255,255,0.07);
+  --font-head: 'Oxanium', monospace;
+  --font-body: 'Inconsolata', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #0b0f1a 0%, #111827 50%, #0d1526 100%);
+  border-bottom: 2px solid var(--red);
+  padding: 18px 24px 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.6);
+}
+.logo {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(232,35,58,0.4);
+}
+.logo-sub {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.pulse-dot {
+  width: 10px; height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulse 1.8s infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(232,35,58,0.5)} 50%{opacity:0.6;box-shadow:0 0 0 8px rgba(232,35,58,0)} }
+/* NAV */
+nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--border2);
+  padding: 0 16px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 14px 20px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--red); border-bottom-color: var(--red); }
+/* SECTIONS */
+.section { display: none; padding: 28px 20px; max-width: 900px; margin: 0 auto; }
+.section.active { display: block; }
+/* CARDS */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.card-red { border-color: var(--border); }
+h2 {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+h3 {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+/* TEST */
+#test-container { animation: fadeIn .3s; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.progress-bar-wrap {
+  background: var(--card2);
+  border-radius: 6px;
+  height: 6px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), #ff6b6b);
+  border-radius: 6px;
+  transition: width .4s ease;
+}
+.topic-tag {
+  display: inline-block;
+  background: var(--red-dim);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+  font-family: var(--font-head);
+}
+.q-num { color: var(--muted); font-size: 12px; margin-bottom: 6px; letter-spacing: 1px; }
+.q-text { font-size: 16px; font-weight: 700; margin-bottom: 20px; line-height: 1.5; color: var(--text); }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt-btn {
+  background: var(--card2);
+  border: 1.5px solid var(--border2);
+  border-radius: 8px;
+  padding: 13px 18px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all .2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.opt-btn:hover { border-color: var(--blue); background: var(--blue-dim); }
+.opt-btn.correct { border-color: var(--green); background: var(--green-dim); color: var(--green); }
+.opt-btn.wrong { border-color: var(--red); background: var(--red-dim); color: #ff6b6b; }
+.opt-letter {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 18px;
+  margin-top: 1px;
+}
+.opt-btn.correct .opt-letter { color: var(--green); }
+.opt-btn.wrong .opt-letter { color: var(--red); }
+.feedback-box {
+  background: var(--card2);
+  border-left: 3px solid var(--green);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.wrong-fb { border-left-color: var(--red); }
+.btn {
+  background: var(--red);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: all .2s;
+  margin-top: 18px;
+}
+.btn:hover { background: #c8102a; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+}
+.btn-outline:hover { background: var(--red); color: #fff; }
+.btn-blue { background: var(--blue); }
+.btn-blue:hover { background: #2563eb; }
+/* RESULTS */
+#results-panel { display: none; animation: fadeIn .4s; }
+.results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
+.result-topic {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.result-topic-name { font-family: var(--font-head); font-size: 12px; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+.result-score { font-family: var(--font-head); font-size: 28px; font-weight: 800; }
+.result-score.good { color: var(--green); }
+.result-score.mid { color: var(--yellow); }
+.result-score.bad { color: var(--red); }
+.result-detail { font-size: 12px; color: var(--muted); }
+.score-global {
+  background: linear-gradient(135deg, var(--card), var(--card2));
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.score-big { font-family: var(--font-head); font-size: 64px; font-weight: 800; color: var(--red); line-height: 1; }
+.score-label { font-family: var(--font-head); font-size: 13px; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
+/* DESARROLLO */
+.dev-q {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+}
+.dev-q-num {
+  font-family: var(--font-head);
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.dev-q-text { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+.reveal-btn {
+  background: var(--blue-dim);
+  border: 1px solid var(--blue);
+  border-radius: 7px;
+  color: var(--blue);
+  font-family: var(--font-head);
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.reveal-btn:hover { background: var(--blue); color: #fff; }
+.dev-answer {
+  display: none;
+  background: var(--card2);
+  border-left: 3px solid var(--blue);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.dev-answer.show { display: block; animation: fadeIn .3s; }
+.dev-answer ul { padding-left: 20px; margin-top: 6px; }
+.dev-answer li { margin-bottom: 4px; }
+.dev-answer strong { color: var(--yellow); }
+/* FICHAS */
+.fichas-nav { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+.ficha-counter { font-family: var(--font-head); font-size: 13px; color: var(--muted); }
+.flashcard-wrap { perspective: 1000px; margin-bottom: 24px; cursor: pointer; }
+.flashcard {
+  width: 100%;
+  min-height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .5s ease;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  width: 100%;
+  min-height: 200px;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.fc-front {
+  background: linear-gradient(135deg, var(--card), var(--card2));
+  border: 2px solid var(--border);
+}
+.fc-back {
+  background: linear-gradient(135deg, #0d2040, #13284a);
+  border: 2px solid var(--blue);
+  transform: rotateY(180deg);
+}
+.fc-tema { font-family: var(--font-head); font-size: 11px; color: var(--red); letter-spacing: 2px; margin-bottom: 10px; }
+.fc-question { font-family: var(--font-head); font-size: 18px; font-weight: 700; line-height: 1.4; }
+.fc-hint { font-size: 12px; color: var(--muted); margin-top: 16px; }
+.fc-answer { font-size: 15px; line-height: 1.7; color: #c8dcff; }
+.fc-mnemonic {
+  margin-top: 14px;
+  background: rgba(245,158,11,0.12);
+  border-left: 3px solid var(--yellow);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--yellow);
+}
+/* GUIA */
+.guia-section { margin-bottom: 10px; }
+.guia-header {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all .2s;
+  user-select: none;
+}
+.guia-header:hover { border-color: var(--red); }
+.guia-header.open { border-color: var(--red); border-bottom-left-radius: 0; border-bottom-right-radius: 0; background: linear-gradient(135deg, var(--card), #1a1e2e); }
+.guia-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+.guia-chevron { color: var(--muted); font-size: 18px; transition: transform .3s; }
+.guia-header.open .guia-chevron { transform: rotate(180deg); color: var(--red); }
+.guia-body {
+  display: none;
+  background: var(--card2);
+  border: 1px solid var(--red);
+  border-top: none;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  padding: 20px 24px;
+}
+.guia-body.open { display: block; animation: fadeIn .3s; }
+.guia-body h4 { font-family: var(--font-head); font-size: 13px; color: var(--yellow); letter-spacing: 1px; margin: 16px 0 8px; }
+.guia-body h4:first-child { margin-top: 0; }
+.guia-body p, .guia-body li { font-size: 13.5px; line-height: 1.7; margin-bottom: 4px; }
+.guia-body ul { padding-left: 20px; }
+.guia-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.guia-body th { background: rgba(232,35,58,0.15); color: var(--red); font-family: var(--font-head); padding: 8px 12px; text-align: left; border: 1px solid var(--border); font-size: 12px; letter-spacing: 1px; }
+.guia-body td { padding: 8px 12px; border: 1px solid var(--border2); }
+.guia-body tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+.tag-red { background: var(--red-dim); color: var(--red); padding: 1px 7px; border-radius: 4px; font-size: 11px; font-family: var(--font-head); letter-spacing: 1px; }
+.tag-green { background: var(--green-dim); color: var(--green); padding: 1px 7px; border-radius: 4px; font-size: 11px; font-family: var(--font-head); letter-spacing: 1px; }
+.tag-yellow { background: var(--yellow-dim); color: var(--yellow); padding: 1px 7px; border-radius: 4px; font-size: 11px; font-family: var(--font-head); letter-spacing: 1px; }
+.tag-blue { background: var(--blue-dim); color: var(--blue); padding: 1px 7px; border-radius: 4px; font-size: 11px; font-family: var(--font-head); letter-spacing: 1px; }
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+/* responsive */
+@media(max-width:600px) {
+  header { padding: 12px 14px; }
+  .logo { font-size: 20px; }
+  .section { padding: 18px 12px; }
+  .nav-btn { padding: 12px 14px; font-size: 11px; }
+  .score-big { font-size: 48px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="pulse-dot"></div>
+  <div>
+    <div class="logo">ASISE</div>
+    <div class="logo-sub">Atención Sanitaria Inicial · TES/TSEM · Examen 19 Mayo 2026</div>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('test')">🎯 TEST (125 Preguntas)</button>
+  <button class="nav-btn" onclick="showSection('desarrollo')">📝 Desarrollo</button>
+  <button class="nav-btn" onclick="showSection('fichas')">🧠 Fichas Nemotécnicas</button>
+  <button class="nav-btn" onclick="showSection('guia')">📚 Guía Completa</button>
+</nav>
+
+<!-- ========== TEST ========== -->
+<div id="section-test" class="section active">
+  <div class="card card-red" style="margin-bottom:20px">
+    <h2>TEST ALEATORIO</h2>
+    <p style="color:var(--muted);font-size:13px;margin-top:4px">125 preguntas · 5 temas · Orden aleatorio cada vez · Resultados por tema al final</p>
+  </div>
+
+  <div id="test-container">
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
+    <div class="card">
+      <div id="topic-tag" class="topic-tag">TEMA 1</div>
+      <div class="q-num" id="q-num">PREGUNTA 1 / 125</div>
+      <div class="q-text" id="q-text">Cargando pregunta...</div>
+      <div class="options" id="options"></div>
+      <div class="feedback-box" id="feedback"></div>
+      <button class="btn" id="next-btn" style="display:none" onclick="nextQuestion()">SIGUIENTE →</button>
+    </div>
+  </div>
+
+  <div id="results-panel">
+    <div class="score-global">
+      <div class="score-big" id="score-big">--</div>
+      <div class="score-label">PUNTUACIÓN GLOBAL</div>
+    </div>
+    <h3>RESULTADOS POR TEMA</h3>
+    <div class="results-grid" id="results-grid"></div>
+    <button class="btn" onclick="restartTest()">⟳ REINICIAR TEST ALEATORIO</button>
+  </div>
+</div>
+
+<!-- ========== DESARROLLO ========== -->
+<div id="section-desarrollo" class="section">
+  <div class="card card-red" style="margin-bottom:20px">
+    <h2>PREGUNTAS DE DESARROLLO</h2>
+    <p style="color:var(--muted);font-size:13px;margin-top:4px">Responde mentalmente antes de revelar la respuesta correcta</p>
+  </div>
+  <div id="dev-questions"></div>
+</div>
+
+<!-- ========== FICHAS ========== -->
+<div id="section-fichas" class="section">
+  <div class="card card-red" style="margin-bottom:20px">
+    <h2>FICHAS NEMOTÉCNICAS</h2>
+    <p style="color:var(--muted);font-size:13px;margin-top:4px">Errores reales de tus tests · Haz clic en la ficha para voltearla</p>
+  </div>
+  <div class="fichas-nav">
+    <button class="btn btn-outline" onclick="prevFicha()">← ANTERIOR</button>
+    <span class="ficha-counter" id="ficha-counter">1 / 20</span>
+    <button class="btn" onclick="nextFicha()">SIGUIENTE →</button>
+  </div>
+  <div class="flashcard-wrap" onclick="flipFicha()">
+    <div class="flashcard" id="flashcard">
+      <div class="fc-face fc-front" id="fc-front">
+        <div class="fc-tema" id="fc-tema">TEMA 1</div>
+        <div class="fc-question" id="fc-question">Cargando...</div>
+        <div class="fc-hint">👆 Toca para ver la respuesta</div>
+      </div>
+      <div class="fc-face fc-back" id="fc-back">
+        <div class="fc-tema" id="fc-tema-back">TEMA 1</div>
+        <div class="fc-answer" id="fc-answer">Cargando...</div>
+        <div class="fc-mnemonic" id="fc-mnemonic">Cargando...</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:8px">
+    <button class="btn btn-outline" onclick="prevFicha()" style="margin-right:8px">← ANTERIOR</button>
+    <button class="btn" onclick="nextFicha()">SIGUIENTE →</button>
+  </div>
+</div>
+
+<!-- ========== GUÍA ========== -->
+<div id="section-guia" class="section">
+  <div class="card card-red" style="margin-bottom:20px">
+    <h2>GUÍA COMPLETA ASISE</h2>
+    <p style="color:var(--muted);font-size:13px;margin-top:4px">Resumen de los 5 temas · Lo más importante para el examen</p>
+  </div>
+  <div id="guia-content"></div>
+</div>
+
+<script>
+// =============================================
+// BANCO DE PREGUNTAS (125 preguntas)
+// =============================================
+const TOPICS = {
+  T1: 'Anatomofisiología y Valoración',
+  T2: 'SVB / RCP Básica',
+  T3: 'DESA',
+  T4: 'Triage / START',
+  T5: 'Decálogo / Ambulancias'
+};
+
+const ALL_QUESTIONS = [
+// ---- TEMA 1: ANATOMOFISIOLOGÍA Y VALORACIÓN ----
+{t:'T1',q:'¿Cuál es la diferencia entre "sistema" y "aparato" en anatomía?',opts:['Sistema = distinto origen; Aparato = mismo origen','Sistema = mismo origen; Aparato = distinto origen','Son sinónimos, no hay diferencia clínica','Sistema es más complejo que aparato'],c:1},
+{t:'T1',q:'¿Qué es un signo clínico?',opts:['Un dato subjetivo referido por el paciente','Un dato objetivo comprobable por exploración física','Una queja del paciente que no se puede medir','Una patología grave identificada por el médico'],c:1},
+{t:'T1',q:'¿Qué es un síntoma?',opts:['Un dato objetivo visible en la exploración','Un dato medible con instrumentos','Un dato subjetivo referido por el paciente','Una alteración medible de las constantes vitales'],c:2},
+{t:'T1',q:'¿La cianosis (coloración azulada de piel/mucosas) es un signo o un síntoma?',opts:['Síntoma, porque el paciente lo refiere como sensación','Signo, porque es un dato objetivo visible','Puede ser ambos según el caso','Ninguno, es una enfermedad'],c:1},
+{t:'T1',q:'¿La disnea (sensación de falta de aire) es un signo o un síntoma?',opts:['Signo, porque se puede medir con el pulsioxímetro','Síntoma, porque es un dato subjetivo que refiere el paciente','Ambos a la vez','Ninguno de los dos'],c:1},
+{t:'T1',q:'¿Cuál es la puntuación mínima posible en la Escala de Glasgow?',opts:['0','1','3','5'],c:2},
+{t:'T1',q:'¿Cuál es la puntuación máxima de la Escala de Glasgow?',opts:['12','15','18','20'],c:1},
+{t:'T1',q:'¿Qué puntuación de Glasgow indica afectación neurológica GRAVE?',opts:['≤8','≤10','≤12','≤5'],c:0},
+{t:'T1',q:'¿Cuál es el orden correcto de la escala simplificada de consciencia AVDN?',opts:['Alerta – Voz – Dolor – No responde','Alerta – Dolor – Voz – No responde','Voz – Dolor – Alerta – No responde','Alerta – No responde – Dolor – Responde'],c:0},
+{t:'T1',q:'¿Cuál es el ÚLTIMO pulso en perderse en situación de hipoperfusión grave?',opts:['Radial','Femoral','Carotídeo','Poplíteo'],c:2},
+{t:'T1',q:'¿Cuál es el PRIMER pulso en perderse en situación de hipoperfusión?',opts:['Carotídeo','Femoral','Radial','Braquial'],c:2},
+{t:'T1',q:'¿Con qué dedos se palpa correctamente el pulso?',opts:['Pulgar e índice','Índice y medio','Medio y anular','Con los cuatro dedos a la vez'],c:1},
+{t:'T1',q:'¿Por qué NO se debe usar el pulgar para palpar el pulso del paciente?',opts:['No tiene suficiente sensibilidad táctil','Tiene latido propio que puede confundir con el del paciente','Es demasiado corto para palpar correctamente','Puede lesionar los vasos del paciente'],c:1},
+{t:'T1',q:'¿Cuál es el valor normal de la pulsioximetría (SpO₂)?',opts:['85-95%','90-95%','95-100%','98-100% exclusivamente'],c:2},
+{t:'T1',q:'¿Cuál es el tiempo normal de relleno capilar?',opts:['Menos de 1 segundo','Menos de 2 segundos','Menos de 3 segundos','Menos de 5 segundos'],c:1},
+{t:'T1',q:'¿Cuál es el rango normal de glucemia en ayunas?',opts:['50-80 mg/dl','70-110 mg/dl','80-120 mg/dl','90-130 mg/dl'],c:1},
+{t:'T1',q:'¿A partir de qué valor se considera hipoglucemia?',opts:['<50 mg/dl','<60 mg/dl','<70 mg/dl','<80 mg/dl'],c:2},
+{t:'T1',q:'¿Dónde se realiza la punción para la glucemia capilar?',opts:['Centro de la yema del dedo','Zona lateral de la yema del dedo','Pulpejo central del dedo','Zona dorsal del dedo'],c:1},
+{t:'T1',q:'¿Cuál es el rango de temperatura corporal normal?',opts:['36,0-37,0ºC','36,5-37,5ºC','37,0-38,0ºC','36,0-38,0ºC'],c:1},
+{t:'T1',q:'¿A partir de qué temperatura se considera FIEBRE?',opts:['≥37ºC','≥37,5ºC','≥38ºC','≥38,5ºC'],c:2},
+{t:'T1',q:'¿En qué rango de temperatura se habla de FEBRÍCULA?',opts:['37,0-37,5ºC','37,1-37,9ºC','37,5-38,5ºC','37,0-38,0ºC'],c:1},
+{t:'T1',q:'¿La inspiración es un proceso activo o pasivo?',opts:['Pasivo (no requiere contracción muscular)','Activo (requiere contracción muscular)','Depende del esfuerzo respiratorio del paciente','Ni activo ni pasivo'],c:1},
+{t:'T1',q:'La temperatura rectal, ¿cuánto más alta es respecto a la axilar?',opts:['0,5ºC más alta','1ºC más alta','1,5ºC más alta','2ºC más alta'],c:1},
+{t:'T1',q:'En el infarto agudo de miocardio, ¿el dolor mejora con nitroglicerina?',opts:['Sí, siempre mejora','No mejora con nada (a diferencia de la angina)','Solo si se administra en los primeros 10 minutos','Depende de la extensión del infarto'],c:1},
+{t:'T1',q:'¿Cuánto dura típicamente el dolor de la ANGINA de pecho?',opts:['>30 minutos','>1 hora','<30 minutos','Entre 30 y 60 minutos'],c:2},
+
+// ---- TEMA 2: SVB / RCP BÁSICA ----
+{t:'T2',q:'¿Son sinónimos PCR (Parada Cardiorrespiratoria) y "muerte súbita"?',opts:['No, son conceptos distintos','Sí, son sinónimos según el temario','Solo son sinónimos en adultos','Solo si hay testigos presentes'],c:1},
+{t:'T2',q:'¿A los cuántos minutos empieza a morir el cerebro sin oxígeno?',opts:['1-2 minutos','3-4 minutos','5-6 minutos','8-10 minutos'],c:1},
+{t:'T2',q:'¿Cuál es la causa más frecuente de PCR en ADULTOS?',opts:['Accidentes de tráfico','Asfixia por obstrucción de vía aérea','Infarto de miocardio / cardiopatía isquémica','Reacciones anafilácticas'],c:2},
+{t:'T2',q:'¿Cuál es la causa más frecuente de PCR en NIÑOS?',opts:['Infarto de miocardio','Fallo renal agudo','Asfixia y accidentes','Arritmias cardíacas primarias'],c:2},
+{t:'T2',q:'¿Cuál es el PRIMER eslabón de la cadena de supervivencia PEDIÁTRICA?',opts:['Llamada al sistema de emergencias','RCP básica precoz','Prevención','Desfibrilación precoz'],c:2},
+{t:'T2',q:'¿Cuánto tiempo máximo se dedica a comprobar si el paciente respira?',opts:['5 segundos','10 segundos','15 segundos','20 segundos'],c:1},
+{t:'T2',q:'¿Cuál es el ritmo correcto de compresiones torácicas en adultos?',opts:['60-80 por minuto','80-100 por minuto','100-120 por minuto','120-140 por minuto'],c:2},
+{t:'T2',q:'¿Cuál es la profundidad correcta de las compresiones torácicas en el adulto?',opts:['3 cm','4 cm','5 cm (máximo 6 cm)','7-8 cm'],c:2},
+{t:'T2',q:'¿Cuál es la relación compresiones/ventilaciones en RCP básica?',opts:['15/2','20/2','30/2','30/4'],c:2},
+{t:'T2',q:'¿Cada cuánto tiempo se debe cambiar de reanimador para evitar fatiga?',opts:['Cada 30 segundos','Cada 1-2 minutos (5 ciclos)','Cada 5 minutos','Cada 10 minutos'],c:1},
+{t:'T2',q:'¿Cuánto deben durar las ventilaciones de rescate?',opts:['0,5 segundos cada una','1 segundo cada una','2 segundos cada una','3 segundos cada una'],c:1},
+{t:'T2',q:'¿Cuándo está CONTRAINDICADA la Posición Lateral de Seguridad (PLS)?',opts:['Cuando el paciente vomita activamente','Ante sospecha de trauma cervical','En pacientes con pérdida de consciencia','Cuando el paciente tiene dificultad respiratoria'],c:1},
+{t:'T2',q:'Ante una obstrucción LEVE de vía aérea (paciente tose), ¿qué se hace?',opts:['Aplicar maniobra de Heimlich','Dar golpes en la espalda','Solo animar al paciente a toser','Llamar inmediatamente al 112'],c:2},
+{t:'T2',q:'Ante una obstrucción GRAVE con el paciente inconsciente, ¿qué se hace?',opts:['Maniobra de Heimlich en el suelo','RCP 30/2 mirando la boca antes de ventilar','Solo ventilaciones boca a boca','Golpes en la espalda y luego Heimlich'],c:1},
+{t:'T2',q:'Si estás SOLO ante un niño en PCR, ¿cuándo llamas al 112?',opts:['Antes de iniciar ninguna maniobra','Después de 5 ventilaciones de rescate + 1 minuto de RCP','A los 2 minutos de RCP','Después de 10 ciclos de 30/2'],c:1},
+{t:'T2',q:'¿Cuál es la relación compresión/ventilación con 2 reanimadores en NIÑOS?',opts:['30/2','15/2','20/2','10/2'],c:1},
+{t:'T2',q:'¿Cuál es la profundidad correcta de las compresiones en LACTANTES?',opts:['~3 cm','~4 cm','~5 cm','~6 cm'],c:1},
+{t:'T2',q:'¿Cuáles son los 3 signos de obstrucción de vía aérea que se evalúan juntos?',opts:['Solo tos ineficaz','Solo respiración ruidosa','Tos + respiración ruidosa + paciente se agarra la garganta','Cianosis + tos + apnea'],c:2},
+{t:'T2',q:'¿Dónde se palpa el pulso en los LACTANTES (menores de 1 año)?',opts:['Arteria carótida','Arteria radial','Arteria braquial','Arteria femoral'],c:2},
+{t:'T2',q:'¿Qué posición de cabeza se usa en LACTANTES para abrir la vía aérea?',opts:['Hiperextensión máxima como en adultos','Posición neutral (sin hiperextender)','Ligera flexión anterior','La misma extensión que en niños mayores'],c:1},
+{t:'T2',q:'¿Antes de cuántos minutos debe iniciarse la RCP básica para ser efectiva?',opts:['2 minutos','4 minutos','6 minutos','8 minutos'],c:1},
+{t:'T2',q:'¿Hasta cuándo se continúa la RCP?',opts:['Hasta que el reanimador se canse','Hasta 30 minutos de maniobras','Hasta llegada de ayuda especializada O recuperación de la víctima','Hasta que llegue la ambulancia'],c:2},
+{t:'T2',q:'¿En qué arteria se comprueba el pulso en RCP de adultos?',opts:['Arteria femoral','Arteria radial','Arteria carótida','Arteria braquial'],c:2},
+{t:'T2',q:'El SVB (Soporte Vital Básico), ¿qué hace con las funciones cardiorrespiratorias?',opts:['Las restablece definitivamente','Las sustituye o evita su empeoramiento','Inmoviliza la columna vertebral','Administra fármacos de emergencia'],c:1},
+{t:'T2',q:'Un paciente está inconsciente pero RESPIRA y TIENE PULSO. ¿Qué se hace?',opts:['Iniciar RCP inmediatamente','Llamar al 112 y esperar sin tocar al paciente','Colocar en PLS y vigilar constantes','Iniciar ventilaciones de rescate'],c:2},
+
+// ---- TEMA 3: DESA ----
+{t:'T3',q:'¿Cuál es la diferencia entre DESA y DEA?',opts:['DESA descarga solo; DEA requiere que el operador pulse el botón','DEA descarga solo; DESA avisa al operador para que pulse el botón','Son exactamente iguales, solo cambia el nombre','DESA es exclusivo para uso pediátrico'],c:1},
+{t:'T3',q:'¿Cuál es el ORDEN CORRECTO de uso del DESA?',opts:['Electrodos → Encender → Analizar → Descargar','Encender → Aplicar electrodos → Analizar → Descargar','Analizar → Encender → Electrodos → Descargar','Encender → Analizar → Electrodos → Descargar'],c:1},
+{t:'T3',q:'¿Cuál es la arritmia más frecuente en el paro cardíaco del ADULTO?',opts:['Fibrilación auricular (FA)','Taquicardia sinusal','Fibrilación ventricular (FV)','Asistolia'],c:2},
+{t:'T3',q:'¿Qué arritmias son DESFIBRILABLES con el DESA?',opts:['Asistolia y AESP (actividad eléctrica sin pulso)','FV (fibrilación ventricular) y TV sin pulso','FA (fibrilación auricular) y FV','Todas las arritmias cardíacas son desfibrilables'],c:1},
+{t:'T3',q:'¿Qué se hace INMEDIATAMENTE DESPUÉS de la descarga del DESA?',opts:['Administrar ventilaciones de rescate primero','Comprobar el pulso del paciente','Iniciar RCP comenzando por COMPRESIONES torácicas','Esperar a que el DESA recargue automáticamente'],c:2},
+{t:'T3',q:'¿Cuánto tiempo/ciclos de RCP se realizan tras cada descarga del DESA?',opts:['1 minuto / 3 ciclos','2 minutos / 5 ciclos','3 minutos / 7 ciclos','5 minutos / 10 ciclos'],c:1},
+{t:'T3',q:'¿A qué distancia del generador de marcapasos implantado se colocan los electrodos del DESA?',opts:['5 cm','10 cm','2,5 cm','1 cm (lo más lejos posible)'],c:2},
+{t:'T3',q:'¿Qué se hace si el paciente tiene VELLO EXCESIVO en el pecho antes de aplicar el DESA?',opts:['Colocar los electrodos igualmente sobre el vello','Solo presionar con mucha fuerza','Rasurar Y presionar con fuerza los electrodos','Humedecer la zona con agua'],c:2},
+{t:'T3',q:'¿Qué hacer si hay un PARCHE DE MEDICACIÓN TRANSDÉRMICA donde se va a colocar el electrodo?',opts:['Colocar el electrodo directamente encima del parche','Retirar el parche y limpiar la zona antes de colocar el electrodo','Colocar el electrodo justo al lado del parche','Ignorarlo, no interfiere con la descarga'],c:1},
+{t:'T3',q:'¿Se puede usar el DESA en una ambulancia en marcha?',opts:['No, nunca se puede usar en marcha','Sí, sin ninguna restricción','Se puede llevar conectado, pero para el ANÁLISIS del ritmo hay que parar el motor','Solo en ambulancias medicalizadas Clase C'],c:2},
+{t:'T3',q:'¿Qué pasa si se usa el DESA en un paciente que en realidad TIENE PULSO?',opts:['Puede provocar una arritmia fatal','El DESA detecta ritmo normal y NO descarga; no hay riesgo','Hay que comprobar siempre el pulso antes de conectar el DESA','El DESA fallará mecánicamente'],c:1},
+{t:'T3',q:'¿Cuándo se interrumpe la RCP con DESA?',opts:['Cuando el DESA lleva 3 ciclos de análisis sin éxito','Cuando el paciente muestra signos de vida O llegan equipos avanzados','A los 10 minutos de maniobras','Cuando el reanimador está agotado'],c:1},
+{t:'T3',q:'¿Dónde se coloca el parche IZQUIERDO del DESA?',opts:['Directamente sobre el corazón, línea media','Línea axilar media, 5º espacio intercostal','Bajo la clavícula izquierda','En el hombro izquierdo'],c:1},
+{t:'T3',q:'¿A partir de qué edad se trata al niño con DESA IGUAL que a un adulto?',opts:['6 años','8 años','10 años','12 años'],c:1},
+{t:'T3',q:'¿Cuántos pasos tiene el protocolo universal de uso del DESA?',opts:['3 pasos','4 pasos','5 pasos','6 pasos'],c:1},
+{t:'T3',q:'¿Cuál es el estado de la víctima en fibrilación ventricular (FV)?',opts:['Inconsciente + respira + sin pulso','Consciente + sin respirar + sin pulso','Inconsciente + sin respirar + sin pulso','Inconsciente + respira normalmente + con pulso'],c:2},
+{t:'T3',q:'¿Qué indica el DESA cuando el ritmo NO es desfibrilable?',opts:['Carga automáticamente pero no descarga','Indica reanudar RCP; no carga ni descarga','Se apaga automáticamente','Repite el análisis dos veces más antes de decidir'],c:1},
+{t:'T3',q:'¿Qué debe ocurrir ANTES del análisis del ritmo con el DESA?',opts:['Iniciar compresiones torácicas mientras analiza','Que nadie toque al paciente en ese momento','Verificar el pulso carotídeo','Administrar 2 ventilaciones de rescate'],c:1},
+{t:'T3',q:'Si el pecho del paciente está MOJADO, ¿qué se hace antes de los electrodos?',opts:['Colocarlos igualmente (el agua conduce la corriente)','Secar el pecho primero','Usar el modo pediátrico del DESA','Aplicar más presión al colocar los electrodos'],c:1},
+{t:'T3',q:'¿Qué MENSAJE emite el DESA cuando hay vello excesivo bajo los electrodos?',opts:['"Iniciar compresiones"','"Ritmo no analizable, llamar a emergencias"','"Verificar electrodos / parches"','"Paciente no desfibrilable"'],c:2},
+
+// ---- TEMA 4: TRIAGE / START ----
+{t:'T4',q:'¿Quién inventó el sistema de triage moderno?',opts:['El ejército español en la Guerra Civil','El ejército francés de Napoleón (cirujano baron Larrey)','El ejército americano en Vietnam','El ejército inglés en la Primera Guerra Mundial'],c:1},
+{t:'T4',q:'Además del triage, ¿qué otro invento se atribuye al barón Dominique Jean Larrey?',opts:['El desfibrilador portátil','La ambulancia (carruaje de ambulancia)','La inmovilización cervical con collarín','La camilla de cuchara'],c:1},
+{t:'T4',q:'¿Qué significa el acrónimo START?',opts:['Sistema de Triage y Atención Rápida en Traumatismos','Simple Triage And Rapid Treatment','Soporte Terapéutico y Asistencial de Rescate y Traslado','Sistema de Triaje y Asistencia de Rescate en Traslado'],c:1},
+{t:'T4',q:'¿Cuántos colores utiliza el método START?',opts:['3 (verde, amarillo, rojo)','4 (verde, amarillo, rojo, negro)','5 (verde, amarillo, rojo, negro, azul)','6 colores'],c:1},
+{t:'T4',q:'¿Existe el color AZUL en el método START?',opts:['Sí, para víctimas irrecuperables','Sí, para víctimas ya fallecidas','No existe el azul en el método START','Sí, equivale al negro'],c:2},
+{t:'T4',q:'En el método START, ¿qué víctimas reciben el color VERDE?',opts:['Las que tienen heridas graves pero estables','Las que PUEDEN CAMINAR por sí solas','Las que solo necesitan curas menores','Las que han sido ya atendidas'],c:1},
+{t:'T4',q:'En el método START, ¿qué criterio da ROJO inmediato sin evaluar más?',opts:['Frecuencia respiratoria >30 rpm','No poder caminar por sí solo','Ausencia de pulso radial detectado','Estado de inconsciencia'],c:0},
+{t:'T4',q:'¿Cómo se trata a las víctimas IRRECUPERABLES en el campo según el método START?',opts:['Se etiquetan en azul y se evacúan al final','Se agrupan con los ROJOS y se reevalúan en el Puesto Médico Avanzado','Se dejan sin clasificar hasta que llegue más ayuda','Se les asigna color gris específico'],c:1},
+{t:'T4',q:'¿Cuáles son las funciones del triagista durante la clasificación?',opts:['Solo inspeccionar visualmente a la víctima','Solo evaluar los signos vitales básicos','Inspección + evaluación de signos vitales + decisión terapéutica','Solo decidir el orden de traslado al hospital'],c:2},
+{t:'T4',q:'¿Cuál es el orden correcto de las principales amenazas para la vida?',opts:['Hemorragia → Asfixia → Shock','Shock → Asfixia → Hemorragia','Asfixia → Hemorragia → Shock','Asfixia → Shock → Hemorragia'],c:2},
+{t:'T4',q:'¿Dónde se coloca la tarjeta TARTEM?',opts:['Sobre el pecho del paciente','Sobre la ropa o el calzado del paciente','En la muñeca o el tobillo (nunca sobre ropa/calzado)','En la frente del paciente'],c:2},
+{t:'T4',q:'¿Cómo se lee correctamente la tarjeta TARTEM?',opts:['De arriba hacia abajo','De izquierda a derecha','De abajo hacia arriba','Desde el centro hacia los extremos'],c:2},
+{t:'T4',q:'¿Cuándo se puede evacuar a una víctima ANTES de clasificarla?',opts:['Nunca, siempre hay que clasificar primero','Cuando hay más de 10 víctimas simultáneas','Solo en circunstancias excepcionales: mal tiempo, oscuridad, riesgo de derrumbe/explosión','Siempre que lo decida el triagista de forma autónoma'],c:2},
+{t:'T4',q:'¿Qué maniobras puede realizar el triagista sobre las víctimas durante la clasificación?',opts:['RCP completa si detecta una PCR','Abrir vía aérea y cohibir hemorragias (solo esas dos)','Solo cohibir hemorragias','Ninguna, solo clasificar sin tocar'],c:1},
+{t:'T4',q:'¿Cómo se definen las emergencias colectivas?',opts:['Solo por producir múltiples víctimas simultáneas','Solo por ser infrecuentes en el tiempo','Infrecuentes, de múltiples causas posibles, pueden desbordar los recursos locales','Solo las producidas por catástrofes naturales (terremotos, inundaciones)'],c:2},
+{t:'T4',q:'Un paciente NO puede caminar y su FR es de 35 rpm. ¿Qué color le asigna el START?',opts:['Amarillo','Negro','Rojo (ROJO INMEDIATO por >30 rpm)','Hay que seguir evaluando pulso y consciencia'],c:2},
+{t:'T4',q:'Un paciente PUEDE CAMINAR. ¿Qué color le asigna el START sin más evaluación?',opts:['Amarillo','Verde (VERDE INMEDIATO si camina)','Rojo','Hay que seguir evaluando de todas formas'],c:1},
+{t:'T4',q:'Un paciente no respira pese a haber abierto la vía aérea. ¿Qué color le asigna el START?',opts:['Rojo','Negro','Amarillo','Azul'],c:1},
+{t:'T4',q:'¿Qué representa el color NEGRO en el método START?',opts:['Víctima irrecuperable con alguna posibilidad de supervivencia','Víctima fallecida o que NO respira tras abrir la vía aérea','Víctima que necesita atención inmediata urgente','No existe el negro en el método START'],c:1},
+{t:'T4',q:'¿Cuántas categorías tiene el modelo PENTAPOLAR de triage?',opts:['3','4','5','6'],c:2},
+
+// ---- TEMA 5: DECÁLOGO / AMBULANCIAS / POSICIONES ----
+{t:'T5',q:'¿Cuántas fases tiene el decálogo extrahospitalario?',opts:['8 fases','9 fases','10 fases','12 fases'],c:2},
+{t:'T5',q:'¿En qué fase del decálogo SE PONE EN MARCHA el equipo de emergencias?',opts:['Fase de Activación','Fase de Alerta','Fase de Alarma','Fase de Aproximación'],c:2},
+{t:'T5',q:'¿Qué fase del decálogo representa la situación de espera con el equipo listo?',opts:['Alarma','Alerta','Activación','Preparación'],c:1},
+{t:'T5',q:'¿Qué acciones se realizan en la fase de CONTROL del decálogo?',opts:['Solo inspección visual del entorno','Solo balizar la zona con conos/triángulos','Inspección visual + balizar + estimar necesidades de apoyo (las tres)','Solo activar la solicitud de refuerzos'],c:2},
+{t:'T5',q:'¿Qué fase del decálogo solapa la asistencia extrahospitalaria e intrahospitalaria?',opts:['Fase de Transporte','Fase de Estabilización','Fase de Transferencia','Fase de Reactivación'],c:2},
+{t:'T5',q:'¿Qué fase devuelve al equipo a la situación de Alerta inicial?',opts:['Transferencia','Transporte','Reactivación','Control'],c:2},
+{t:'T5',q:'¿Qué clase de ambulancia es la UVI móvil?',opts:['Clase A2','Clase B','Clase C','Clase D'],c:2},
+{t:'T5',q:'¿Qué clase de ambulancia se usa para un paciente INCONSCIENTE con TCE grave?',opts:['Clase A1','Clase A2','Clase B','Clase C (UVI móvil)'],c:3},
+{t:'T5',q:'¿Cuántas plazas máximo tiene la ambulancia de Clase A2?',opts:['6 plazas','9 plazas','12 plazas','4 plazas'],c:1},
+{t:'T5',q:'¿La revisión mecánica del vehículo (líquidos, luces, ITV) es responsabilidad del TES?',opts:['No, es responsabilidad del mecánico de guardia','No, es del supervisor o jefe de equipo','Sí, es responsabilidad del TES','Solo si no hay mecánico disponible en el servicio'],c:2},
+{t:'T5',q:'¿Para qué sirve el SVB (Soporte Vital Básico)?',opts:['Restablece definitivamente las funciones cardiorrespiratorias','Sustituye las funciones o evita su empeoramiento (sin material)','Inmoviliza la columna vertebral en accidentados','Administra fármacos y fluidoterapia'],c:1},
+{t:'T5',q:'¿Para qué sirve el SVAT (Soporte Vital Avanzado Traumatológico)?',opts:['Para restablecer funciones cardiorrespiratorias en PCR','Para clasificar víctimas en incidentes de múltiples víctimas','Inmovilizar columna, tratar lesiones traumáticas y prevenir hipotermia','Para maniobras de RCP avanzada con fármacos'],c:2},
+{t:'T5',q:'¿Qué posición de traslado se usa en pacientes con DIFICULTAD RESPIRATORIA?',opts:['Trendelenburg (cabeza abajo)','Anti-Trendelenburg','Incorporado (tronco elevado)','Decúbito supino alineado'],c:2},
+{t:'T5',q:'¿Para qué se usa la posición TRENDELENBURG?',opts:['Traumatismo craneoencefálico (TCE)','Tensión arterial baja / shock (para llevar sangre al cerebro)','Dificultad respiratoria','Paciente consciente y estable'],c:1},
+{t:'T5',q:'¿Para qué se usa la posición ANTI-TRENDELENBURG?',opts:['Shock hipovolémico','Dificultad respiratoria grave','Traumatismo craneoencefálico (TCE) para reducir presión intracraneal','Paciente embarazada en estado avanzado'],c:2},
+{t:'T5',q:'¿A qué distancia se estaciona la ambulancia ante un accidente ordinario?',opts:['10 metros antes','25 metros antes, ángulo 30°','50 metros antes','100 metros antes'],c:1},
+{t:'T5',q:'¿A qué distancia mínima se colocan los triángulos de señalización?',opts:['25 metros','50 metros','100 metros','200 metros'],c:1},
+{t:'T5',q:'¿A qué distancia mínima debe situarse la ambulancia ante un incendio ordinario de vehículo?',opts:['25 metros','100 metros','Más de 600 metros','Exactamente 1.000 metros'],c:2},
+{t:'T5',q:'¿Para qué sirve la CAMILLA DE CUCHARA?',opts:['Para trasladar al paciente durante todo el viaje al hospital','Para movilización inicial del paciente hasta la ambulancia','Para inmovilizar la columna durante todo el traslado','Solo en pacientes inconscientes con PCR'],c:1},
+{t:'T5',q:'¿Qué dispositivo se utiliza para trasladar al paciente desde la ambulancia al hospital?',opts:['Camilla de cuchara','Camilla de tijeras (tipo silla)','Colchón de vacío','Camilla estándar con ruedas'],c:2},
+{t:'T5',q:'¿Sobre qué LADO se posiciona a la embarazada en estado avanzado para el traslado?',opts:['Sobre el lado derecho','Boca arriba con las piernas elevadas','Sobre el lado izquierdo (con almohada bajo cadera derecha)','Decúbito prono'],c:2},
+{t:'T5',q:'¿Qué posición se usa en TODOS los accidentados con sospecha de lesión en columna?',opts:['PLS (Posición Lateral de Seguridad)','Trendelenburg','Boca arriba alineado (decúbito supino)','Semiincorporado'],c:2},
+{t:'T5',q:'¿Cuál es la PRIORIDAD al conducir en la fase de Aproximación del decálogo?',opts:['Rapidez (llegar lo antes posible)','Seguridad (conducción segura, cinturón siempre)','Uso de señales acústicas continuamente','Seguir estrictamente la ruta más corta'],c:1},
+{t:'T5',q:'Ante incendio de cisterna de combustible o productos químicos, ¿a qué distancia mínima?',opts:['100 metros','600 metros','1.000 metros (si es posible, detrás de un edificio)','500 metros'],c:2},
+{t:'T5',q:'¿Qué ángulo forma la ambulancia al aparcar ante un accidente ordinario?',opts:['15 grados','30 grados','45 grados','90 grados perpendicular a la vía'],c:1},
+// Extra 5 preguntas de repaso mixto
+{t:'T2',q:'¿Cuántos parámetros tiene la Escala de Glasgow?',opts:['2 (ocular + verbal)','3 (apertura ocular + respuesta verbal + respuesta motora)','4 (ocular + verbal + motora + pupilar)','5 parámetros'],c:1},
+{t:'T5',q:'¿Qué significa el acrónimo SVAT?',opts:['Soporte Vital Avanzado Total','Soporte Vital Avanzado Traumatológico','Soporte Vital de Atención al Traumatizado','Sistema de Valoración y Atención en Traslado'],c:1},
+{t:'T2',q:'Un paciente con nivel de consciencia DISMINUIDO (no accidentado) sin sospecha de trauma cervical, ¿qué posición adoptamos?',opts:['Trendelenburg','Semiincorporado','PLS (Posición Lateral de Seguridad)','Boca arriba alineado'],c:2},
+{t:'T2',q:'¿Cuál es el PRIMER eslabón de la cadena de supervivencia en ADULTOS?',opts:['RCP básica precoz','Llamada al sistema de emergencias (112/061)','Prevención de la parada cardíaca','Desfibrilación precoz'],c:1},
+{t:'T5',q:'¿Cuál es la diferencia entre la ambulancia B y la C?',opts:['La B es medicalizada con médico; la C no lleva médico','La B lleva SVB sin médico; la C lleva SVA con TES+médico+enfermero','No hay diferencia funcional, solo administrativa','La B es para niños y la C exclusivamente para adultos'],c:1}
+];
+
+// =============================================
+// LÓGICA DEL TEST
+// =============================================
+let shuffled = [], idx = 0, answers = {}, answered = false;
+
+function shuffle(arr){return arr.slice().sort(()=>Math.random()-0.5);}
+
+function startTest(){
+  shuffled = shuffle(ALL_QUESTIONS);
+  idx = 0; answers = {};
+  document.getElementById('test-container').style.display='block';
+  document.getElementById('results-panel').style.display='none';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = shuffled[idx];
+  answered = false;
+  document.getElementById('prog-bar').style.width = ((idx/shuffled.length)*100)+'%';
+  document.getElementById('topic-tag').textContent = TOPICS[q.t];
+  document.getElementById('q-num').textContent = `PREGUNTA ${idx+1} / ${shuffled.length}`;
+  document.getElementById('q-text').textContent = q.q;
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback-box';
+  fb.style.display='none';
+  document.getElementById('next-btn').style.display='none';
+  const opts = document.getElementById('options');
+  opts.innerHTML='';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((o,i)=>{
+    const btn = document.createElement('button');
+    btn.className='opt-btn';
+    btn.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${o}</span>`;
+    btn.onclick=()=>selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(chosen){
+  if(answered) return;
+  answered = true;
+  const q = shuffled[idx];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns[q.c].classList.add('correct');
+  if(chosen !== q.c) btns[chosen].classList.add('wrong');
+  btns.forEach(b=>b.onclick=null);
+  answers[q.t] = answers[q.t] || {ok:0,total:0};
+  answers[q.t].total++;
+  if(chosen===q.c) answers[q.t].ok++;
+  const fb = document.getElementById('feedback');
+  fb.style.display='block';
+  if(chosen===q.c){
+    fb.className='feedback-box show';
+    fb.innerHTML='✅ <strong>¡Correcto!</strong>';
+  } else {
+    fb.className='feedback-box show wrong-fb';
+    fb.innerHTML=`❌ <strong>Incorrecto.</strong> La respuesta correcta es: <strong>${q.opts[q.c]}</strong>`;
+  }
+  document.getElementById('next-btn').style.display='inline-block';
+}
+
+function nextQuestion(){
+  idx++;
+  if(idx >= shuffled.length){ showResults(); return; }
+  document.getElementById('test-container').style.innerHTML='';
+  renderQuestion();
+  window.scrollTo({top:100,behavior:'smooth'});
+}
+
+function showResults(){
+  document.getElementById('test-container').style.display='none';
+  document.getElementById('results-panel').style.display='block';
+  let total=0, ok=0;
+  Object.values(answers).forEach(a=>{total+=a.total;ok+=a.ok;});
+  const pct = Math.round(ok/total*100);
+  document.getElementById('score-big').textContent = pct+'%';
+  const grid = document.getElementById('results-grid');
+  grid.innerHTML='';
+  Object.entries(TOPICS).forEach(([key,name])=>{
+    const d = answers[key]||{ok:0,total:0};
+    const p = d.total ? Math.round(d.ok/d.total*100) : 0;
+    const cls = p>=80?'good':p>=60?'mid':'bad';
+    grid.innerHTML += `<div class="result-topic">
+      <div class="result-topic-name">${key} · ${name}</div>
+      <div class="result-score ${cls}">${p}%</div>
+      <div class="result-detail">${d.ok} / ${d.total} correctas</div>
+    </div>`;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartTest(){ startTest(); window.scrollTo({top:100,behavior:'smooth'}); }
+
+// =============================================
+// PREGUNTAS DE DESARROLLO
+// =============================================
+const DEV_QUESTIONS = [
+  {
+    n:1, tema:'T2 — SVB/RCP',
+    q:'¿Cuáles son las 3 condiciones que definen una PCR (Parada Cardiorrespiratoria)?',
+    a:`Una PCR se define por el cese de la respiración y circulación espontánea que reúne <strong>tres condiciones simultáneas</strong>:<ul>
+      <li><strong>Brusco</strong>: aparición súbita, sin previo aviso</li>
+      <li><strong>Inesperado</strong>: no esperado como parte de la evolución natural de una enfermedad terminal</li>
+      <li><strong>Potencialmente reversible</strong>: existe posibilidad de recuperación si se actúa a tiempo</li>
+    </ul>Por esto es sinónimo de muerte súbita.`
+  },
+  {
+    n:2, tema:'T3 — DESA',
+    q:'Describe los 4 pasos del protocolo DESA en orden y lo que ocurre en cada uno.',
+    a:`Los 4 pasos en orden estricto son:<ul>
+      <li><strong>1. ENCENDER</strong>: Pulsar el botón de encendido. El DESA da instrucciones de voz que hay que seguir.</li>
+      <li><strong>2. APLICAR ELECTRODOS</strong>: Colocar los parches sobre el pecho desnudo y seco. Derecho: bajo clavícula derecha. Izquierdo: línea axilar media, 5º espacio intercostal.</li>
+      <li><strong>3. ANALIZAR</strong>: Ordenar que NADIE toque al paciente (~10 seg). El DESA analiza el ritmo.</li>
+      <li><strong>4. DESCARGAR</strong>: Si el ritmo es desfibrilable (FV o TV sin pulso), el DESA carga y avisa para que el operador pulse el botón. Verificar que nadie toca al paciente.</li>
+    </ul>Tras la descarga: <strong>iniciar RCP inmediatamente comenzando por compresiones</strong> (2 min / 5 ciclos).`
+  },
+  {
+    n:3, tema:'T5 — Decálogo',
+    q:'¿Cuáles son las 10 fases del decálogo extrahospitalario en orden?',
+    a:`<ul>
+      <li><strong>1. ALERTA</strong>: Situación de espera. Equipo listo, material revisado.</li>
+      <li><strong>2. ALARMA</strong>: Se recibe el aviso. El equipo se pone en marcha.</li>
+      <li><strong>3. APROXIMACIÓN</strong>: Conducción segura (prioridad) y rápida. Cinturón siempre.</li>
+      <li><strong>4. CONTROL</strong>: Inspección visual + balizar zona + estimar necesidades de apoyo.</li>
+      <li><strong>5. TRIAGE</strong>: Clasificación de víctimas (método START).</li>
+      <li><strong>6. SOPORTE VITAL</strong>: SVB (sin material) o SVA (con material). Prioridad: respiración y circulación.</li>
+      <li><strong>7. ESTABILIZACIÓN</strong>: Mantener constantes para el traslado. Camilla de cuchara para movilizar.</li>
+      <li><strong>8. TRANSPORTE</strong>: Conducción suave al hospital. Colchón de vacío para trasladar.</li>
+      <li><strong>9. TRANSFERENCIA</strong>: Entrega del paciente al hospital. Solapa asistencia extra e intrahospitalaria.</li>
+      <li><strong>10. REACTIVACIÓN</strong>: Limpiar, reponer, revisar. Comunicar al centro coordinador: vuelta a ALERTA.</li>
+    </ul>`
+  },
+  {
+    n:4, tema:'T4 — Triage START',
+    q:'Explica el algoritmo START paso a paso para clasificar una víctima en una emergencia con múltiples víctimas.',
+    a:`Algoritmo START (Simple Triage And Rapid Treatment):<ul>
+      <li><strong>Paso 1 — ¿Puede caminar?</strong> → SÍ = <span style="color:var(--green)">VERDE</span>. NO = continuar.</li>
+      <li><strong>Paso 2 — ¿Respira?</strong> → NO: abrir vía aérea. Si respira tras abrir = <span style="color:var(--red)">ROJO</span>. Si sigue sin respirar = <span style="color:#888">NEGRO</span>.</li>
+      <li><strong>Paso 3 — ¿FR > 30 rpm?</strong> → SÍ = <span style="color:var(--red)">ROJO INMEDIATO</span>. NO = continuar.</li>
+      <li><strong>Paso 4 — ¿Circulación alterada?</strong> (pulso radial ausente o relleno capilar >2 seg) → SÍ = <span style="color:var(--red)">ROJO</span>. NO = continuar.</li>
+      <li><strong>Paso 5 — ¿Consciencia alterada?</strong> → SÍ = <span style="color:var(--red)">ROJO</span>. NO = <span style="color:var(--yellow)">AMARILLO</span>.</li>
+    </ul><strong>Maniobras permitidas al triagista</strong>: abrir vía aérea + cohibir hemorragias.<br>Los irrecuperables se agrupan con rojos en campo y se reevalúan en el PMA.`
+  },
+  {
+    n:5, tema:'T5 — Soporte Vital',
+    q:'¿Cuál es la diferencia entre SVB, SVA y SVAT? ¿Cuándo y para quién se aplica cada uno?',
+    a:`<ul>
+      <li><strong>SVB</strong> (Soporte Vital Básico): <em>Sustituye</em> la respiración/circulación o evita su empeoramiento. Sin material especializado. Cualquier persona formada. RCP básica.</li>
+      <li><strong>SVA</strong> (Soporte Vital Avanzado): <em>Restablece</em> las funciones cardiorrespiratorias. Requiere material y personal cualificado (médico, enfermero). Fármacos, intubación, desfibrilación.</li>
+      <li><strong>SVAT</strong> (Soporte Vital Avanzado Traumatológico): Específico para accidentados. <em>Inmoviliza la columna, trata lesiones traumáticas y previene la hipotermia</em>. TCE, politraumatizados.</li>
+    </ul>Regla rápida: <strong>"T de SVAT = Trauma"</strong>. Si hay columna, accidente o trauma → SVAT.`
+  },
+  {
+    n:6, tema:'T5 — Posiciones de traslado',
+    q:'¿Cuáles son las posiciones de traslado y para qué patología se indica cada una?',
+    a:`<ul>
+      <li><strong>Semiincorporado</strong>: Paciente estable, consciente, respiración normal.</li>
+      <li><strong>Incorporado</strong> (tronco elevado): Dificultad respiratoria, patología pulmonar.</li>
+      <li><strong>PLS</strong> (lateral de seguridad): Nivel de consciencia disminuido, riesgo de vómito.</li>
+      <li><strong>Boca arriba alineado</strong>: Todos los accidentados con sospecha de lesión en columna.</li>
+      <li><strong>Trendelenburg</strong> (cabeza abajo): Tensión arterial baja / shock (lleva sangre al cerebro).</li>
+      <li><strong>Anti-Trendelenburg</strong> (cabeza arriba): TCE (reduce presión intracraneal).</li>
+      <li><strong>Decúbito lateral izquierdo</strong>: Embarazada en estado avanzado (almohada bajo cadera derecha).</li>
+    </ul>`
+  },
+  {
+    n:7, tema:'T5 — Ambulancias',
+    q:'¿Cuáles son los tipos de ambulancias (A1, A2, B, C) y qué dotación/función tiene cada una?',
+    a:`<ul>
+      <li><strong>Clase A1</strong>: NO asistencial. Con camilla. Para pacientes programados estables.</li>
+      <li><strong>Clase A2</strong>: NO asistencial colectiva. Varios pacientes sentados no urgentes. Máximo 9 plazas.</li>
+      <li><strong>Clase B</strong>: Asistencial no medicalizada. SVB. Conductor + 1 con formación básica. Sin médico.</li>
+      <li><strong>Clase C</strong>: Asistencial MEDICALIZADA (UVI móvil). SVA completo. TES + Médico + Enfermero.</li>
+    </ul>Regla: <strong>C de Clase C = Crítico</strong>. Cualquier paciente crítico, inconsciente o con TCE grave → Clase C.`
+  },
+  {
+    n:8, tema:'T2 — Cadena de supervivencia',
+    q:'Explica la cadena de supervivencia en ADULTOS (4 eslabones). ¿En qué se diferencia de la pediátrica?',
+    a:`<strong>Cadena de supervivencia ADULTOS:</strong><ul>
+      <li><strong>1º</strong>: Llamada al sistema de emergencias (112/061)</li>
+      <li><strong>2º</strong>: RCP básica precoz</li>
+      <li><strong>3º</strong>: Desfibrilación precoz</li>
+      <li><strong>4º</strong>: RCP avanzada</li>
+    </ul><strong>Diferencia con la pediátrica:</strong> el 1er eslabón pediátrico es la <strong>PREVENCIÓN</strong> (no la llamada), y la llamada al sistema pasa al 3er lugar. Esto se debe a que la PCR pediátrica es casi siempre por asfixia/accidente, evitable con prevención.<br>Además, en el niño: <strong>5 ventilaciones + 1 min RCP → luego llamar</strong> (al revés que en adultos).`
+  },
+  {
+    n:9, tema:'T3 — DESA',
+    q:'¿Qué situaciones especiales hay que tener en cuenta al usar el DESA? (al menos 5)',
+    a:`<ul>
+      <li><strong>Vello excesivo</strong>: Rasurar + presionar con fuerza. Mensaje DESA: "verificar electrodos".</li>
+      <li><strong>Pecho mojado</strong>: Secar primero antes de colocar los electrodos.</li>
+      <li><strong>Parche transdérmico</strong>: Retirar y limpiar la zona (bloquea corriente y puede quemar).</li>
+      <li><strong>Marcapasos/DAI implantado</strong>: Colocar electrodos a <strong>2,5 cm</strong> del generador (bulto duro bajo la piel).</li>
+      <li><strong>Ambulancia en marcha</strong>: El DESA puede ir conectado, pero <strong>parar el motor para analizar</strong> el ritmo (el movimiento simula FV).</li>
+      <li><strong>Paciente con pulso por error</strong>: El DESA detecta ritmo normal y <strong>no descarga</strong>. No hay riesgo.</li>
+      <li><strong>Niño 1-8 años</strong>: Usar parches pediátricos (menor energía). Si no hay → usar los de adulto igualmente.</li>
+    </ul>`
+  },
+  {
+    n:10, tema:'T1 — Valoración',
+    q:'¿Cuál es la diferencia entre angina de pecho e infarto agudo de miocardio? Compara: duración, desencadenante y respuesta al tratamiento.',
+    a:`<table>
+      <tr><th>Característica</th><th>ANGINA</th><th>INFARTO (IAM)</th></tr>
+      <tr><td>Duración</td><td>Menos de 30 minutos</td><td>Más de 30 minutos</td></tr>
+      <tr><td>Desencadenante</td><td>Esfuerzo físico, estrés</td><td>Puede aparecer en reposo</td></tr>
+      <tr><td>Nitroglicerina</td><td>Mejora con nitroglicerina</td><td>NO mejora con nada</td></tr>
+      <tr><td>Reposo</td><td>Mejora con reposo</td><td>No mejora con reposo</td></tr>
+      <tr><td>Irradiación</td><td>Mandíbula, cuello, brazo izquierdo</td><td>Igual (retroesternal opresivo)</td></tr>
+    </table>Clave: <strong>Angina = ejercicio + cede; Infarto = reposo + no cede.</strong>`
+  }
+];
+
+function buildDev(){
+  const c = document.getElementById('dev-questions');
+  DEV_QUESTIONS.forEach(d=>{
+    c.innerHTML += `<div class="dev-q">
+      <div class="dev-q-num">PREGUNTA ${d.n} · ${d.tema}</div>
+      <div class="dev-q-text">${d.q}</div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.add('show');this.style.display='none'">
+        👁 VER RESPUESTA
+      </button>
+      <div class="dev-answer">${d.a}</div>
+    </div>`;
+  });
+}
+
+// =============================================
+// FICHAS NEMOTÉCNICAS
+// =============================================
+const FICHAS = [
+  {t:'T1', front:'Sistema vs Aparato\n¿Cuál usa órganos del MISMO origen y cuál de DISTINTO?',
+   back:'SISTEMA = mismo origen → función común\nAPARATO = distinto origen → fin común',
+   mnem:'🧠 "SisteMismo" = mismo. "apARATOdistinto" = distinto. Como ratón = diferente.'},
+  {t:'T1', front:'Escala AVDN — ¿Cuál es el orden correcto de los 4 niveles?',
+   back:'A — Alerta\nV — Voz (responde a la voz)\nD — Dolor (responde al dolor)\nN — No responde',
+   mnem:'🧠 "Alicia Vino Después de Nadar" → A-V-D-N'},
+  {t:'T1', front:'¿Cuál es el ÚLTIMO pulso en perderse y cuál el PRIMERO?',
+   back:'PRIMERO en perderse: Radial (más periférico)\nÚLTIMO en perderse: Carotídeo (más central)',
+   mnem:'🧠 "El RADIAL cae primero porque está en la PERIFERIA. El CAROTÍDEO aguanta último porque está cerca del CORAZÓN."'},
+  {t:'T1', front:'¿En qué ZONA de la yema se pincha para la glucemia capilar?',
+   back:'Zona LATERAL de la yema del dedo\n(NUNCA el centro de la yema)',
+   mnem:'🧠 "LATERAL = menos dolor, más sensores de glucosa. Centro = más nervios = más dolor."'},
+  {t:'T1', front:'¿Cuál es el valor umbral de HIPOGLUCEMIA?',
+   back:'Hipoglucemia = glucemia < 70 mg/dl\nSíntomas habituales aparecen < 55 mg/dl\nNormal en ayunas: 70-110 mg/dl',
+   mnem:'🧠 "70 = línea roja de la glucemia. Por debajo de 70 = territorio peligroso."'},
+  {t:'T1', front:'¿La inspiración es activa o pasiva? ¿Y la espiración?',
+   back:'INSPIRACIÓN = ACTIVA (contracción muscular diafragma/intercostales)\nESPIRACIÓN = PASIVA (relajación muscular)',
+   mnem:'🧠 "Inspirar cuesta trabajo (activo). Expirar es dejar ir (pasivo)."'},
+  {t:'T2', front:'¿Cuál es el ritmo correcto de las compresiones torácicas en RCP?',
+   back:'100-120 compresiones por minuto\n(ni menos de 100, ni más de 120)',
+   mnem:'🧠 "Stayin\' Alive" de los Bee Gees tiene 103 bpm: el ritmo perfecto para las compresiones."'},
+  {t:'T2', front:'¿Cuál es la causa más frecuente de PCR en NIÑOS?',
+   back:'Asfixia (problemas respiratorios) + Accidentes\n(NO infartos ni arritmias como en adultos)',
+   mnem:'🧠 "Los niños se AHOGAN y tienen ACCIDENTES. Los adultos se INFARTEN."'},
+  {t:'T2', front:'¿Cuál es el 1er eslabón de la cadena de supervivencia PEDIÁTRICA?',
+   back:'PREVENCIÓN (en adultos es "llamada al sistema")\nLa PCR pediátrica casi siempre es evitable',
+   mnem:'🧠 "En niños: PRIMERO PREVENIR. En adultos: PRIMERO LLAMAR."'},
+  {t:'T3', front:'¿Qué se hace INMEDIATAMENTE después de la descarga del DESA?',
+   back:'RCP inmediata COMENZANDO POR COMPRESIONES TORÁCICAS\n(nunca empezar por ventilaciones)',
+   mnem:'🧠 "Descarga → ¡COMPRIMIR! No esperar, no comprobar pulso, compresiones de inmediato."'},
+  {t:'T3', front:'¿A qué distancia del marcapasos implantado se colocan los electrodos del DESA?',
+   back:'A 2,5 cm del generador del marcapasos\n(el bulto duro bajo la piel)',
+   mnem:'🧠 "Dos dedos y medio de distancia del bultito. No encima, no lejos: 2,5 cm."'},
+  {t:'T3', front:'DESA en AMBULANCIA EN MARCHA: ¿cuándo hay que parar el motor?',
+   back:'El DESA puede ir conectado durante el traslado.\nHay que PARAR EL MOTOR solo para el ANÁLISIS del ritmo.\n(el movimiento simula fibrilación ventricular)',
+   mnem:'🧠 "El movimiento engaña al DESA haciéndole creer que hay FV. Motor parado = análisis fiable."'},
+  {t:'T3', front:'¿Cuál es la arritmia más frecuente en el paro cardíaco del adulto?',
+   back:'Fibrilación Ventricular (FV)\n(NO es la FA, que es fibrilación AURICULAR)\nFV + TV sin pulso = únicas arritmias desfibrilables',
+   mnem:'🧠 "FV = VENTRICULAR = el ventrículo tiembla = el corazón no bombea. FA = auricular = molesta pero no para el corazón."'},
+  {t:'T4', front:'¿Quién inventó el triage y qué más inventó?',
+   back:'Baron Dominique Jean LARREY\nEjército FRANCÉS de Napoleón\nInventó: el TRIAGE + la AMBULANCIA',
+   mnem:'🧠 "LaRREY = fRancés. R de Revolución francesa, R de Resto del mundo lo copió."'},
+  {t:'T4', front:'¿Qué colores usa el START y qué NO usa?',
+   back:'START usa 4 colores: VERDE, AMARILLO, ROJO, NEGRO\nNO USA el color AZUL\n(el azul existe en otros sistemas, no en START)',
+   mnem:'🧠 "VARN = Verde Amarillo Rojo Negro. Sin azul. Azul = otros sistemas, no START."'},
+  {t:'T4', front:'En START: ¿una FR > 30 rpm qué clasificación da?',
+   back:'ROJO INMEDIATO\n(sin evaluar más: ni pulso ni consciencia)\n>30 rpm = criterio rojo directo',
+   mnem:'🧠 "Treinta y pito = ROJO frito. No sigas evaluando: etiqueta roja y pasa al siguiente."'},
+  {t:'T4', front:'¿Cuál es el orden de las amenazas principales para la vida?',
+   back:'1º ASFIXIA (mata en minutos)\n2º HEMORRAGIA (mata en algo más)\n3º SHOCK (consecuencia de las anteriores)',
+   mnem:'🧠 "A-H-S: Ahogarse, Hemorragia, Shock. Primero te ahogas, luego sangras, luego colapsa."'},
+  {t:'T5', front:'¿En qué fase del decálogo SE PONE EN MARCHA el equipo?',
+   back:'Fase de ALARMA (fase 2)\n(NO "activación" — esa fase no existe en el decálogo)',
+   mnem:'🧠 "ALERTA = espero sentado. ALARMA = suena el pitido y salgo corriendo."'},
+  {t:'T5', front:'¿La revisión MECÁNICA del vehículo es responsabilidad del TES?',
+   back:'SÍ, es responsabilidad del TES\n(líquidos, luces, neumáticos, ITV, seguro, ITS)',
+   mnem:'🧠 "El TES es el dueño del vehículo. Si algo falla mecánicamente en intervención, es su responsabilidad. Mecánica + asistencial = todo suyo."'},
+  {t:'T5', front:'Trendelenburg vs Anti-Trendelenburg: ¿cuándo se usa cada uno?',
+   back:'TRENDELENBURG (cabeza abajo): Tensión baja / SHOCK\n→ lleva sangre al cerebro\n\nANTI-TRENDELENBURG (cabeza arriba): TCE\n→ reduce presión intracraneal',
+   mnem:'🧠 "TENSIÓN BAJA → tumbado hacia abajo (Trendelenburg). TCE → cabeza ARRIBA (Anti). TEN = abajo, TCE = arriba."'}
+];
+
+let fichaIdx=0, flipped=false;
+
+function renderFicha(){
+  const f = FICHAS[fichaIdx];
+  document.getElementById('flashcard').classList.remove('flipped');
+  flipped=false;
+  document.getElementById('fc-tema').textContent=TOPICS[f.t]||f.t;
+  document.getElementById('fc-tema-back').textContent=TOPICS[f.t]||f.t;
+  document.getElementById('fc-question').style.whiteSpace='pre-line';
+  document.getElementById('fc-question').textContent=f.front;
+  document.getElementById('fc-answer').style.whiteSpace='pre-line';
+  document.getElementById('fc-answer').textContent=f.back;
+  document.getElementById('fc-mnemonic').textContent=f.mnem;
+  document.getElementById('ficha-counter').textContent=`${fichaIdx+1} / ${FICHAS.length}`;
+}
+
+function flipFicha(){
+  flipped=!flipped;
+  document.getElementById('flashcard').classList.toggle('flipped',flipped);
+}
+function nextFicha(){ fichaIdx=(fichaIdx+1)%FICHAS.length; renderFicha(); }
+function prevFicha(){ fichaIdx=(fichaIdx-1+FICHAS.length)%FICHAS.length; renderFicha(); }
+
+// =============================================
+// GUÍA COMPLETA
+// =============================================
+const GUIA = [
+  {
+    title:'🧬 TEMA 1 — Anatomofisiología y Valoración del Paciente',
+    content:`
+    <h4>SISTEMA vs APARATO</h4>
+    <ul>
+      <li><strong>Sistema</strong>: órganos del <strong>MISMO</strong> origen → función común (S. nervioso, S. óseo)</li>
+      <li><strong>Aparato</strong>: órganos de <strong>DISTINTO</strong> origen → fin común (A. respiratorio, A. digestivo)</li>
+    </ul>
+    <h4>SIGNOS Y SÍNTOMAS</h4>
+    <ul>
+      <li><strong>Signo</strong>: dato OBJETIVO comprobable por exploración (cianosis, fiebre medida, hematoma)</li>
+      <li><strong>Síntoma</strong>: dato SUBJETIVO referido por el paciente (disnea, dolor, náuseas)</li>
+    </ul>
+    <h4>ESCALA DE GLASGOW</h4>
+    <table>
+      <tr><th>Parámetro</th><th>Máximo</th></tr>
+      <tr><td>Apertura ocular</td><td>4</td></tr>
+      <tr><td>Respuesta verbal</td><td>5</td></tr>
+      <tr><td>Respuesta motora</td><td>6</td></tr>
+      <tr><td>TOTAL máximo</td><td>15</td></tr>
+      <tr><td>TOTAL mínimo</td><td>3 (nunca 0)</td></tr>
+    </table>
+    <p>≤8 = grave · 9-12 = moderada · 13-15 = leve</p>
+    <h4>ESCALA AVDN</h4>
+    <p><strong>A</strong>lerta — <strong>V</strong>oz — <strong>D</strong>olor — <strong>N</strong>o responde</p>
+    <h4>CONSTANTES VITALES</h4>
+    <table>
+      <tr><th>Constante</th><th>Valor normal adulto</th><th>Notas clave</th></tr>
+      <tr><td>SpO₂</td><td>95-100%</td><td>&lt;95% = alteración respiratoria</td></tr>
+      <tr><td>Relleno capilar</td><td>&lt;2 segundos</td><td>&gt;2 seg = hipoperfusión</td></tr>
+      <tr><td>PA</td><td>100-140 / 60-90 mmHg</td><td>HTA &gt;140/90 · Hipotensión PAS &lt;100</td></tr>
+      <tr><td>Glucemia (ayunas)</td><td>70-110 mg/dl</td><td>Hipoglucemia &lt;70 · Síntomas &lt;55</td></tr>
+      <tr><td>Temperatura</td><td>36,5-37,5ºC</td><td>Febrícula 37,1-37,9 · Fiebre ≥38</td></tr>
+    </table>
+    <h4>PULSO</h4>
+    <ul>
+      <li>Palpar con índice y medio (NUNCA el pulgar: tiene latido propio)</li>
+      <li>Radial: PRIMERO en perderse. Carotídeo: ÚLTIMO en perderse</li>
+      <li>Radial presente → PAS >80 · Femoral → >70 · Carotídeo → >60</li>
+    </ul>
+    <h4>TEMPERATURA</h4>
+    <ul>
+      <li>Rectal = más exacta (indicada &lt;6 años e inconscientes)</li>
+      <li>Rectal = +1ºC vs axilar · Oral = +0,5ºC vs axilar</li>
+    </ul>
+    <h4>DOLOR TORÁCICO ISQUÉMICO</h4>
+    <table>
+      <tr><th></th><th>ANGINA</th><th>INFARTO (IAM)</th></tr>
+      <tr><td>Duración</td><td>&lt;30 min</td><td>&gt;30 min</td></tr>
+      <tr><td>Desencadenante</td><td>Ejercicio/estrés</td><td>Puede ser en reposo</td></tr>
+      <tr><td>Nitroglicerina</td><td>Mejora</td><td>NO mejora</td></tr>
+      <tr><td>Reposo</td><td>Mejora</td><td>No mejora</td></tr>
+    </table>`
+  },
+  {
+    title:'❤️ TEMA 2 — SVB y RCP Básica',
+    content:`
+    <h4>DEFINICIÓN DE PCR</h4>
+    <p>Cese <strong>brusco</strong>, <strong>inesperado</strong> y <strong>potencialmente reversible</strong> de la respiración y circulación espontánea. Sinónimo de muerte súbita.</p>
+    <ul>
+      <li>Cerebro sin O₂: empieza a morir a los <strong>3-4 minutos</strong></li>
+      <li>Causa más frecuente en adultos: <strong>infarto/cardiopatía isquémica</strong></li>
+      <li>Causa más frecuente en niños: <strong>asfixia y accidentes</strong></li>
+    </ul>
+    <h4>CADENA DE SUPERVIVENCIA</h4>
+    <table>
+      <tr><th>Eslabón</th><th>ADULTOS</th><th>PEDIÁTRICA</th></tr>
+      <tr><td>1º</td><td>Llamada al 112/061</td><td><strong>PREVENCIÓN</strong></td></tr>
+      <tr><td>2º</td><td>RCP básica</td><td>RCP básica</td></tr>
+      <tr><td>3º</td><td>Desfibrilación precoz</td><td>Llamada al sistema</td></tr>
+      <tr><td>4º</td><td>RCP avanzada</td><td>RCP avanzada</td></tr>
+    </table>
+    <h4>RCP BÁSICA ADULTO</h4>
+    <ul>
+      <li>Profundidad: <strong>5 cm</strong> (máximo 6 cm)</li>
+      <li>Ritmo: <strong>100-120</strong> compresiones/minuto</li>
+      <li>Ciclo: <strong>30 compresiones / 2 ventilaciones</strong></li>
+      <li>Cambio de reanimador: cada <strong>1-2 minutos</strong> (5 ciclos)</li>
+      <li>Inicio: antes de <strong>4 minutos</strong></li>
+    </ul>
+    <h4>RCP PEDIÁTRICA — DIFERENCIAS</h4>
+    <table>
+      <tr><th>Parámetro</th><th>Niño (&gt;1 año)</th><th>Lactante (&lt;1 año)</th></tr>
+      <tr><td>1er paso</td><td colspan="2">5 ventilaciones rescate → 1 min RCP → llamar</td></tr>
+      <tr><td>Relación 2 reanim.</td><td>15/2</td><td>15/2</td></tr>
+      <tr><td>Compresiones</td><td>Talón 1 mano</td><td>2 dedos (índice+medio)</td></tr>
+      <tr><td>Profundidad</td><td>~5 cm</td><td>~4 cm</td></tr>
+      <tr><td>Pulso</td><td>Carotídeo</td><td><strong>Braquial</strong></td></tr>
+      <tr><td>Cabeza</td><td>Frente-mentón</td><td><strong>Posición neutral</strong></td></tr>
+    </table>
+    <h4>PLS — POSICIÓN LATERAL DE SEGURIDAD</h4>
+    <ul>
+      <li>Cuándo: inconsciente que <strong>respira y tiene pulso</strong></li>
+      <li>Contraindicada: sospecha de <strong>trauma cervical</strong></li>
+      <li>Si &gt;30 min en PLS: girar al otro lado</li>
+    </ul>
+    <h4>OBSTRUCCIÓN DE VÍA AÉREA</h4>
+    <ul>
+      <li><strong>Leve</strong> (tose, habla, respira): solo <strong>animar a toser</strong></li>
+      <li><strong>Grave consciente</strong>: maniobra de Heimlich + golpes interescapulares</li>
+      <li><strong>Grave inconsciente</strong>: <strong>RCP 30/2 mirando la boca</strong> antes de ventilar</li>
+      <li>Embarazada/obesa: <strong>compresiones torácicas</strong> (no abdominales)</li>
+    </ul>`
+  },
+  {
+    title:'⚡ TEMA 3 — DESA',
+    content:`
+    <h4>DESA vs DEA</h4>
+    <ul>
+      <li><strong>DEA</strong>: Automático → descarga SOLO sin que nadie pulse nada</li>
+      <li><strong>DESA</strong>: Semiautomático → <strong>avisa al operador que debe pulsar el botón</strong></li>
+    </ul>
+    <h4>4 PASOS DEL DESA</h4>
+    <p><strong>1. Encender → 2. Electrodos → 3. Analizar (nadie toca) → 4. Descargar</strong></p>
+    <h4>ARRITMIAS</h4>
+    <ul>
+      <li>Más frecuente en paro adulto: <strong>Fibrilación Ventricular (FV)</strong></li>
+      <li>Desfibrilables: <strong>FV y TV sin pulso</strong> (solo estas dos)</li>
+      <li>NO desfibrilables: Asistolia, AESP</li>
+    </ul>
+    <h4>PROTOCOLO TRAS DESCARGA</h4>
+    <ul>
+      <li>Inmediatamente: <strong>RCP comenzando por compresiones</strong></li>
+      <li>Duración: <strong>2 minutos / 5 ciclos</strong></li>
+    </ul>
+    <h4>USO PEDIÁTRICO</h4>
+    <ul>
+      <li>&gt;8 años: tratar igual que adulto</li>
+      <li>1-8 años: parches pediátricos (si no hay → adulto igualmente)</li>
+      <li>&lt;1 año: consultar al profesor (actualización ERC 2025 en proceso)</li>
+    </ul>
+    <h4>SITUACIONES ESPECIALES</h4>
+    <table>
+      <tr><th>Situación</th><th>Actuación</th></tr>
+      <tr><td>Vello excesivo</td><td>Rasurar + presionar con fuerza</td></tr>
+      <tr><td>Pecho mojado</td><td>Secar primero</td></tr>
+      <tr><td>Parche medicación</td><td>Retirar y limpiar zona</td></tr>
+      <tr><td>Marcapasos</td><td>Electrodos a 2,5 cm del generador</td></tr>
+      <tr><td>Ambulancia en marcha</td><td>Parar motor para analizar</td></tr>
+      <tr><td>Paciente con pulso</td><td>DESA detecta normal, no descarga (sin riesgo)</td></tr>
+    </table>
+    <h4>COLOCACIÓN DE ELECTRODOS</h4>
+    <ul>
+      <li><strong>Parche derecho</strong>: bajo clavícula derecha, a la derecha del esternón</li>
+      <li><strong>Parche izquierdo</strong>: línea axilar media, 5º espacio intercostal</li>
+    </ul>
+    <h4>CUÁNDO INTERRUMPIR</h4>
+    <ul>
+      <li>Signos de vida en el paciente</li>
+      <li>Llegada de equipos médicos avanzados</li>
+    </ul>`
+  },
+  {
+    title:'🏷️ TEMA 4 — Triage y Método START',
+    content:`
+    <h4>HISTORIA DEL TRIAGE</h4>
+    <ul>
+      <li>Inventor: Baron <strong>Dominique Jean Larrey</strong>, cirujano jefe del ejército <strong>francés de Napoleón</strong></li>
+      <li>También inventó: la <strong>ambulancia</strong></li>
+    </ul>
+    <h4>MÉTODO START</h4>
+    <p><strong>Simple Triage And Rapid Treatment</strong> · 4 colores (no usa azul)</p>
+    <table>
+      <tr><th>Color</th><th>Prioridad</th><th>Criterio</th></tr>
+      <tr><td><span class="tag-green">VERDE</span></td><td>Leve</td><td>Puede CAMINAR</td></tr>
+      <tr><td><span class="tag-yellow">AMARILLO</span></td><td>Demorable</td><td>No camina + respira &lt;30 rpm + circ OK + consciente OK</td></tr>
+      <tr><td><span class="tag-red">ROJO</span></td><td>Urgente</td><td>No camina + FR&gt;30 rpm OR circulación OR consciencia alterada</td></tr>
+      <tr><td style="color:#666">NEGRO</td><td>Fallecido</td><td>No respira pese a abrir vía aérea</td></tr>
+    </table>
+    <p><strong>⚠️ NO existe color AZUL en START.</strong> Los irrecuperables se agrupan con rojos y se reevalúan en el PMA.</p>
+    <h4>ALGORITMO START EN 5 PASOS</h4>
+    <p>1. ¿Camina? → VERDE · 2. ¿Respira? → NEGRO si no · 3. FR&gt;30? → ROJO · 4. Pulso radial? → ROJO si no · 5. Consciencia? → ROJO si no / AMARILLO si OK</p>
+    <h4>TRIAGISTA</h4>
+    <ul>
+      <li>Funciones: <strong>Inspección + Evaluación + Decisión terapéutica (I·E·D)</strong></li>
+      <li>Maniobras permitidas: <strong>abrir vía aérea + cohibir hemorragias</strong></li>
+      <li>TARTEM: en <strong>muñeca o tobillo</strong> (nunca sobre ropa). Se lee de <strong>abajo arriba</strong></li>
+    </ul>
+    <h4>ORDEN DE AMENAZAS PARA LA VIDA</h4>
+    <p><strong>Asfixia → Hemorragia → Shock</strong> (A-H-S)</p>
+    <h4>EMERGENCIAS COLECTIVAS</h4>
+    <p>Infrecuentes · múltiples causas · pueden desbordar recursos locales</p>`
+  },
+  {
+    title:'🚑 TEMA 5 — Decálogo, Ambulancias y Posiciones',
+    content:`
+    <h4>DECÁLOGO EXTRAHOSPITALARIO (10 FASES)</h4>
+    <table>
+      <tr><th>Nº</th><th>Fase</th><th>Lo más importante</th></tr>
+      <tr><td>1</td><td>ALERTA</td><td>Espera. Equipo listo. Revisión mecánica y asistencial (TES responsable)</td></tr>
+      <tr><td>2</td><td>ALARMA</td><td>Se recibe aviso. El equipo SE PONE EN MARCHA</td></tr>
+      <tr><td>3</td><td>APROXIMACIÓN</td><td>Conducción: SEGURA (prioridad) y rápida. Cinturón siempre</td></tr>
+      <tr><td>4</td><td>CONTROL</td><td>Inspección visual + balizar + estimar necesidades</td></tr>
+      <tr><td>5</td><td>TRIAGE</td><td>Método START. Clasificar</td></tr>
+      <tr><td>6</td><td>SOPORTE VITAL</td><td>SVB o SVA según recursos</td></tr>
+      <tr><td>7</td><td>ESTABILIZACIÓN</td><td>Mantener constantes. Camilla de cuchara para movilizar</td></tr>
+      <tr><td>8</td><td>TRANSPORTE</td><td>Conducción suave. Colchón de vacío para trasladar</td></tr>
+      <tr><td>9</td><td>TRANSFERENCIA</td><td>Entrega al hospital. Solapa asistencia extra e intrahospitalaria</td></tr>
+      <tr><td>10</td><td>REACTIVACIÓN</td><td>Limpiar, reponer, revisar → vuelta a ALERTA</td></tr>
+    </table>
+    <h4>TIPOS DE AMBULANCIA</h4>
+    <table>
+      <tr><th>Clase</th><th>Tipo</th><th>Dotación</th><th>Función</th></tr>
+      <tr><td><span class="tag-blue">A1</span></td><td>No asistencial</td><td>Camilla</td><td>Pacientes programados estables</td></tr>
+      <tr><td><span class="tag-blue">A2</span></td><td>No asist. colectiva</td><td>Máx. 9 plazas sentados</td><td>Múltiples pacientes no urgentes</td></tr>
+      <tr><td><span class="tag-yellow">B</span></td><td>Asistencial (SVB)</td><td>Conductor + 1 formación básica</td><td>Urgencias no críticas</td></tr>
+      <tr><td><span class="tag-red">C</span></td><td>Medicalizada (UVI)</td><td>TES + Médico + Enfermero</td><td>Críticos, SVA</td></tr>
+    </table>
+    <h4>SOPORTE VITAL — COMPARATIVA</h4>
+    <table>
+      <tr><th></th><th>SVB</th><th>SVA</th><th>SVAT</th></tr>
+      <tr><td>Material</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+      <tr><td>Objetivo</td><td>SUSTITUYE funciones</td><td>RESTABLECE funciones</td><td>Inmoviliza columna + trata trauma</td></tr>
+      <tr><td>Para quién</td><td>Cualquiera</td><td>PCR grave</td><td>Accidentados</td></tr>
+    </table>
+    <h4>POSICIONES DE TRASLADO</h4>
+    <table>
+      <tr><th>Posición</th><th>Cuándo</th></tr>
+      <tr><td>Semiincorporado</td><td>Paciente estable, consciente</td></tr>
+      <tr><td>Incorporado</td><td>Dificultad respiratoria</td></tr>
+      <tr><td>PLS</td><td>Consciencia disminuida</td></tr>
+      <tr><td>Boca arriba alineado</td><td>Sospecha lesión columna</td></tr>
+      <tr><td>Trendelenburg (cabeza↓)</td><td>Tensión baja / shock</td></tr>
+      <tr><td>Anti-Trendelenburg (cabeza↑)</td><td>TCE</td></tr>
+      <tr><td>Decúbito lateral izquierdo</td><td>Embarazada avanzada</td></tr>
+    </table>
+    <h4>DISTANCIAS DE SEGURIDAD</h4>
+    <ul>
+      <li>Accidente normal: <strong>25 metros</strong>, ángulo 30°, puerta lateral al siniestro</li>
+      <li>Triángulos de señalización: <strong>50 metros</strong></li>
+      <li>Incendio ordinario de vehículo: <strong>más de 600 metros</strong></li>
+      <li>Cisterna de combustible/químicos: <strong>1.000 metros</strong> (detrás de edificio si posible)</li>
+    </ul>
+    <h4>MOVILIZACIÓN</h4>
+    <ul>
+      <li><strong>Camilla de cuchara</strong>: movilización INICIAL hasta la ambulancia</li>
+      <li><strong>Colchón de vacío</strong>: traslado al HOSPITAL (reduce vibraciones)</li>
+    </ul>`
+  }
+];
+
+function buildGuia(){
+  const c = document.getElementById('guia-content');
+  GUIA.forEach((g,i)=>{
+    c.innerHTML += `<div class="guia-section">
+      <div class="guia-header" onclick="toggleGuia(${i})">
+        <span class="guia-title">${g.title}</span>
+        <span class="guia-chevron" id="chevron-${i}">▼</span>
+      </div>
+      <div class="guia-body" id="guia-body-${i}">${g.content}</div>
+    </div>`;
+  });
+}
+
+function toggleGuia(i){
+  const body = document.getElementById('guia-body-'+i);
+  const header = body.previousElementSibling;
+  body.classList.toggle('open');
+  header.classList.toggle('open');
+}
+
+// =============================================
+// NAVEGACIÓN
+// =============================================
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded',()=>{
+  startTest();
+  buildDev();
+  renderFicha();
+  buildGuia();
+});
+</script>
+</body>
+</html>
